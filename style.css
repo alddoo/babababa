@@ -1,0 +1,664 @@
+/* Import font dari Google Fonts - Marcellus SC untuk navigasi dan Poppins untuk teks lainnya */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --color-brown: #5D2C04;
+    --color-orange: #F5B041;
+    --color-dark-text: #5D2C04; /* Warna teks utama yang gelap */
+    --color-nav-text: #5D2C04; /* Warna teks navigasi yang gelap */
+}
+/* --- logo atas kiri Baba*/
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 50px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* jarak antar logo */
+}
+
+.logo-baba-img {
+    width: 60px;
+    height: auto;
+}
+
+.logo-kaia-img {
+    width: 130px;
+    height: auto;
+}
+
+.navigation a {
+    margin-left: 40px;
+    font-size: 22px;
+    color: #4b240a;
+    text-decoration: none;
+    font-family: "Marcellus SC", serif;
+}
+
+.navigation a:hover {
+    opacity: 0.6;
+}
+
+
+
+/* Reset dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: white; /* Latar belakang putih */
+    color: var(--color-dark-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header & Navigasi --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Jarak antara BaBa dan Kaia */
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.logo-baba {
+    color: var(--color-brown);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800; /* Dibuat tebal agar mirip */
+    margin-right: 5px;
+}
+
+.logo-kaia {
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+
+.logo-kaia span {
+    vertical-align: super;
+    font-size: 0.6em;
+    font-weight: 400;
+}
+
+.navigation a {
+    font-family: 'Marcellus SC', serif; /* Font klasik untuk navigasi */
+    font-size: 1.25em;
+    color: var(--color-nav-text);
+    text-decoration: none;
+    margin-left: 40px;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--color-orange);
+}
+
+/* --- Konten Utama --- */
+.content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.main-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Memberikan sedikit pergeseran ke atas agar lebih di tengah visual */
+    transform: translateY(-50px); 
+}
+
+.baba-icon {
+    /* Ini adalah area untuk ikon. Karena ikon adalah gambar, 
+       kita hanya membuat area dan warna latar belakang yang mirip 
+       sebelum Anda memasukkan gambar ikon yang sebenarnya. */
+    width: 150px;
+    height: 150px;
+    background-color: transparent; /* Ikon sebenarnya adalah gambar PNG */
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.baba-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 4em; /* Ukuran besar untuk 'BaBa' */
+    font-weight: 800;
+    color: var(--color-brown);
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.hashtag {
+    font-family: 'Marcellus SC', serif;
+    font-size: 1.7em;
+    color: var(--color-dark-text);
+    margin-left: 20px; /* Geser ke kanan agar sejajar dengan posisi teks di gambar */
+}
+
+/* Media Queries untuk responsif (opsional, tapi baik) */
+@media (max-width: 768px) {
+    .header {
+        padding: 15px 20px;
+    }
+
+    .navigation a {
+        font-size: 1em;
+        margin-left: 15px;
+    }
+
+    .baba-text {
+        font-size: 3em;
+    }
+
+    .hashtag {
+        font-size: 1.2em;
+        margin-left: 0;
+    }
+}
+/* ================================================= */
+/* MEDIA QUERY: Penyesuaian untuk Perangkat Seluler  */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    /* * Target: Semua perangkat dengan lebar layar hingga 768px (termasuk tablet kecil dan HP)
+     */
+
+    /* --- Header dan Navigasi --- */
+    .header {
+        /* Mengurangi padding agar logo dan navigasi tidak terlalu rapat ke tepi */
+        padding: 15px 20px;
+        /* Ubah menjadi tumpukan agar navigasi bisa diletakkan di bawah logo jika terlalu panjang */
+        flex-direction: column; 
+        gap: 10px; /* Jarak antara logo dan navigasi */
+    }
+
+    .logo-container {
+        font-size: 1.3em;
+    }
+
+    .navigation {
+        /* Navigasi berada di tengah dan item navigasi memiliki jarak yang lebih kecil */
+        display: flex;
+        justify-content: center;
+        width: 100%; /* Mengambil lebar penuh agar link tersebar */
+    }
+
+    .navigation a {
+        font-size: 1em; /* Mengurangi ukuran font */
+        margin: 0 10px; /* Mengurangi margin horizontal */
+    }
+
+    /* --- Konten Utama (BaBa dan Hashtag) --- */
+    .content {
+        /* Memastikan konten utama masih di tengah */
+        align-items: flex-start; /* Geser ke atas, karena viewport HP lebih pendek */
+        padding-top: 15vh; /* Tambahkan sedikit padding dari atas */
+    }
+
+    .main-section {
+        /* Menghilangkan translasi yang ada di desktop */
+        transform: none; 
+        /* Mengurangi ukuran elemen di tengah */
+    }
+
+    .baba-icon {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 5px;
+    }
+
+    .baba-text {
+        font-size: 3em; /* Mengurangi ukuran font BaBa */
+        margin-bottom: 10px;
+    }
+
+    .hashtag {
+        font-size: 1.2em; /* Mengurangi ukuran font Hashtag */
+        margin-left: 0; /* Menghilangkan geseran agar benar-benar di tengah */
+        text-align: center;
+    }
+}
+
+/* ================================================= */
+/* MEDIA QUERY: Penyesuaian untuk Ponsel (Potrait)   */
+/* ================================================= */
+
+@media (max-width: 480px) {
+    .navigation {
+        /* Jika layar sangat kecil, buat link navigasi bertumpuk vertikal 
+           atau gunakan scrolling horizontal jika lebih disukai */
+        /* display: block; */ /* Opsi 1: Menjadikan navigasi bertumpuk */
+        overflow-x: auto; /* Opsi 2: Memungkinkan scroll horizontal */
+        white-space: nowrap; /* Mencegah item navigasi turun baris */
+        padding: 5px 0;
+        justify-content: flex-start;
+    }
+
+    .navigation a {
+        font-size: 0.9em;
+        padding: 5px 0;
+        display: inline-block; /* Penting untuk Opsi 2 */
+    }
+
+    .baba-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .baba-text {
+        font-size: 2.5em;
+    }
+    
+    .hashtag {
+        font-size: 1em;
+    }
+}
+/* ================================================= */
+/* STYLE UNTUK HALAMAN TEAM                          */
+/* ================================================= */
+
+.team-page-content {
+    /* Margin di atas dan bawah untuk memberikan ruang */
+    padding: 40px 20px 80px 20px; 
+    text-align: center;
+}
+
+.logo-header {
+    /* Mirip dengan logo di header utama, hanya jika Anda ingin menampilkannya di tengah */
+    display: inline-flex;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8em;
+    font-weight: 400;
+    color: var(--color-dark-text);
+    margin-bottom: 30px;
+}
+
+.baba-highlight {
+    font-weight: 600;
+    color: var(--color-brown);
+}
+
+.team-photo-container {
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    /* Ganti background dengan tag <img> yang menunjuk ke foto tim */
+    /* Contoh jika Anda menggunakan <img>: */
+    /* <img src="path/ke/foto-tim.jpg" alt="Foto Bersama Tim BaBa" class="team-photo"> */
+}
+
+/* Jika Anda menggunakan tag <img> untuk foto tim */
+.team-photo-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px; /* Sudut sedikit membulat (opsional) */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.team-philosophy {
+    max-width: 650px;
+    margin: 0 auto 60px auto;
+    font-size: 1em;
+    line-height: 1.6;
+    color: #444; /* Sedikit lebih gelap dari teks utama */
+}
+
+/* --- Founders Section --- */
+.founders-section {
+    display: flex;
+    justify-content: center;
+    gap: 80px; /* Jarak antara Umik Aci dan BaBa Wira */
+    margin-bottom: 50px;
+}
+
+.founder-card {
+    text-align: center;
+}
+
+.founder-card [role="img"] { /* Style untuk placeholder gambar founder */
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 10px auto;
+    /* Ganti dengan gambar avatar founder yang sebenarnya */
+}
+
+.founder-card .name {
+    font-weight: 600;
+    font-size: 1.2em;
+    color: var(--color-dark-text);
+}
+
+.founder-card .role {
+    font-family: 'Marcellus SC', serif;
+    font-size: 1em;
+    color: #777;
+    margin-top: -5px;
+}
+
+/* --- Member Grid Section --- */
+.member-grid {
+    display: grid;
+    /* Membuat grid 10 kolom */
+    grid-template-columns: repeat(10, 1fr); 
+    gap: 15px 10px; /* Jarak antar ikon */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.member-card {
+    text-align: center;
+    /* Pastikan gambar member berukuran kecil dan seragam */
+}
+
+.member-card [role="img"] { /* Style untuk placeholder gambar member */
+    display: block;
+    width: 60px; /* Ukuran ikon member yang kecil */
+    height: 60px;
+    margin: 0 auto 5px auto;
+    /* Ganti dengan gambar avatar member yang sebenarnya */
+}
+
+.member-card .name {
+    font-size: 0.8em;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 0;
+}
+
+.member-card .role {
+    font-size: 0.7em;
+    font-weight: 400;
+    line-height: 1.2;
+    color: #999;
+}
+
+/* ================================================= */
+/* MEDIA QUERY: Penyesuaian Halaman Team untuk HP    */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.5em;
+    }
+
+    .team-philosophy {
+        padding: 0 15px;
+    }
+
+    .founders-section {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .member-grid {
+        /* Mengurangi kolom menjadi 5 agar ikon tidak terlalu kecil */
+        grid-template-columns: repeat(5, 1fr); 
+        gap: 20px 5px;
+    }
+
+    .member-card [role="img"] {
+        width: 50px;
+        height: 50px;
+    }
+}
+.founder-photo {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.member-photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 5px;
+}
+
+.member-card, .founder-card {
+    text-align: center;
+}
+.member-grid {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 25px;
+    justify-items: center; /* Foto & teks tetap di tengah */
+}
+
+.member-card {
+    text-align: center;
+}
+
+.member-photo {
+    width: 120px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+/* 1. HISTORY TEAM BaBa */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+}
+.logo-container {
+    font-family: 'Marcellus SC', serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+.navigation a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 25px;
+    font-weight: 400;
+}
+/* END HEADER */
+
+/* 1. HISTORY TEAM BaBa (Desktop Style) */
+.history-section {
+    display: flex;
+    justify-content: center;
+    padding: 100px 0 50px 0;
+}
+
+.history-text-container {
+    text-align: center;
+    line-height: 1; 
+}
+
+.history-pre-title {
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 5px; 
+    margin-bottom: -15px;
+    color: #333;
+}
+
+.history-main-title {
+    font-family: 'Marcellus SC', serif; 
+    font-size: 60px;
+    font-weight: 400;
+    margin: 0;
+    color: #000;
+}
+
+.history-star {
+    font-size: 20px;
+    vertical-align: super;
+}
+
+/* 2. MEET THE GOOD & Foto (Desktop Style) */
+.meet-the-good-section {
+    display: flex;
+    justify-content: center;
+    padding: 50px 5%; 
+    gap: 100px;
+    align-items: flex-start;
+}
+
+.meet-text-container {
+    flex-shrink: 0; 
+    width: 300px; 
+}
+
+.meet-text-container h2 {
+    font-family: 'Marcellus SC', serif;
+    font-size: 40px;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.meet-text-container p {
+    font-size: 18px;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* KUNCI UNTUK SCROLL HORIZONTAL (Desktop Size) */
+.horizontal-scroll-container {
+    overflow-x: auto; 
+    overflow-y: hidden;
+    white-space: nowrap; 
+    padding-bottom: 15px; 
+    /* UKURAN WADAH KESELURUHAN (Sangat Kecil) */
+    max-width: 350px; 
+}
+
+.scroll-content {
+    display: inline-flex; 
+    gap: 20px; 
+}
+
+.scrollable-photo {
+    /* UKURAN FOTO (Sangat Kecil) */
+    min-width: 300px; 
+    height: 220px; 
+    object-fit: cover;
+    border-radius: 15px; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); 
+}
+
+/* --- MEDIA QUERY UNTUK TAMPILAN HP (Max-width: 768px) --- */
+
+    /* Kunci untuk Scroll Horizontal di HP */
+    .horizontal-scroll-container {
+        /* Wadah mengambil hampir seluruh lebar layar HP */
+        max-width: 90vw; 
+        padding-left: 5vw; /* Tambahkan padding agar foto tidak menempel di kiri */
+        padding-right: 5vw; /* Tambahkan padding agar foto tidak menempel di kanan */
+        /* Hapus margin auto jika ada, karena sudah pakai flex center di parent */
+    }
+    
+    .scroll-content {
+        gap: 15px; /* Jarak antar foto sedikit dikurangi */
+    }
+    
+    .scrollable-photo {
+        /* Foto mengambil hampir seluruh lebar viewport (HP) */
+        min-width: 80vw; 
+        height: 250px; 
+    }
+    
+    /* Menyesuaikan Navigasi (jika Anda menggunakan header lengkap) */
+    .navigation {
+        /* Menyembunyikan link navigasi, bisa diganti dengan menu burger */
+        display: none; 
+    }
+
+/* --- GAYA KHUSUS VOGUE STYLE --- */
+
+.social-links-vogue {
+    background-color: #ffffff; /* Latar Belakang: PUTIH */
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.brand-title {
+    font-family: 'Marcellus SC', serif; /* Font yang elegan seperti Vogue */
+    font-size: 36px;
+    font-weight: 400;
+    color: #000000; /* Teks: HITAM */
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+.icon-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Gaya Dasar Ikon Melingkar */
+.social-icon-vogue {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px; /* Lebar Lingkaran */
+    height: 45px; /* Tinggi Lingkaran */
+    
+    /* Efek Ikon: Garis Tepi Tipis Hitam, Ikon Hitam, Latar Belakang Transparan */
+    border: 1px solid #000000; /* Garis tepi: HITAM */
+    border-radius: 50%; /* Membuat bentuk lingkaran */
+    text-decoration: none;
+    color: #000000; /* Warna ikon: HITAM */
+    transition: all 0.3s ease;
+    font-size: 20px;
+}
+
+/* Efek Hover (Opsional: Ikon akan sedikit berubah saat disentuh/diklik) */
+.social-icon-vogue:hover {
+    background-color: #f0f0f0; /* Latar belakang abu-abu muda saat di-hover */
+    border-color: #333;
+}
+
+/* Responsif untuk Layar Kecil (HP) */
+@media (max-width: 600px) {
+    .social-links-vogue {
+        padding: 40px 10px;
+    }
+    .brand-title {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+    .icon-list {
+        gap: 10px;
+    }
+    .social-icon-vogue {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+}
